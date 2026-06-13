@@ -1,0 +1,215 @@
+<!-- Customer Dashboard -->
+<div style="background:#0d0d0f;min-height:calc(100vh - 65px);padding:2rem 0">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="mb-4">
+      <h2 style="color:#f0ede8">Customer Dashboard</h2>
+      <p style="color:#605a52;font-size:0.85rem">Browse products, manage your cart and saved items</p>
+    </div>
+
+    <!-- Tab Navigation -->
+    <div style="display:flex;gap:0.5rem;margin-bottom:2rem;border-bottom:1px solid #2a2a35;padding-bottom:0">
+      <button
+        (click)="activeTab.set('products')"
+        style="padding:0.6rem 1.25rem;border:none;background:transparent;cursor:pointer;font-size:0.9rem;font-weight:500;border-bottom:2px solid transparent;transition:all 0.2s"
+        [style.color]="activeTab()==='products' ? '#f0a500' : '#605a52'"
+        [style.borderBottomColor]="activeTab()==='products' ? '#f0a500' : 'transparent'">
+        🛍 Products ({{ products().length }})
+      </button>
+      <button
+        (click)="activeTab.set('cart')"
+        style="padding:0.6rem 1.25rem;border:none;background:transparent;cursor:pointer;font-size:0.9rem;font-weight:500;border-bottom:2px solid transparent;transition:all 0.2s"
+        [style.color]="activeTab()==='cart' ? '#f0a500' : '#605a52'"
+        [style.borderBottomColor]="activeTab()==='cart' ? '#f0a500' : 'transparent'">
+        🛒 My Cart ({{ cartItems().length }})
+      </button>
+      <button
+        (click)="activeTab.set('saved')"
+        style="padding:0.6rem 1.25rem;border:none;background:transparent;cursor:pointer;font-size:0.9rem;font-weight:500;border-bottom:2px solid transparent;transition:all 0.2s"
+        [style.color]="activeTab()==='saved' ? '#f0a500' : '#605a52'"
+        [style.borderBottomColor]="activeTab()==='saved' ? '#f0a500' : 'transparent'">
+        🔖 Saved ({{ savedItems().length }})
+      </button>
+    </div>
+
+    <!-- ── Products Tab ── -->
+    @if (activeTab() === 'products') {
+      @if (loadingProducts()) {
+        <div style="text-align:center;padding:3rem;color:#605a52">Loading products…</div>
+      } @else {
+        <div class="row g-4">
+          @for (product of products(); track product._id) {
+            <div class="col-sm-6 col-lg-4 col-xl-3">
+              <div style="background:#1a1a20;border:1px solid #2a2a35;border-radius:12px;overflow:hidden;height:100%;display:flex;flex-direction:column;transition:transform 0.2s"
+                onmouseover="this.style.transform='translateY(-4px)'"
+                onmouseout="this.style.transform='translateY(0)'">
+
+                <!-- Image -->
+                <div style="position:relative;height:180px;overflow:hidden;background:#141418">
+                  <img [src]="product.thumbnail" [alt]="product.title"
+                    style="width:100%;height:100%;object-fit:cover"
+                    onerror="this.src='https://via.placeholder.com/400x200?text=Product'">
+                  <span style="position:absolute;top:10px;left:10px;background:rgba(13,13,15,0.85);color:#f0a500;font-size:0.7rem;font-weight:700;text-transform:uppercase;padding:0.2rem 0.6rem;border-radius:4px">
+                    {{ product.category }}
+                  </span>
+                </div>
+
+                <!-- Body -->
+                <div style="padding:1rem;flex:1;display:flex;flex-direction:column">
+                  <div style="font-weight:600;color:#f0ede8;margin-bottom:0.4rem">{{ product.title }}</div>
+                  <div style="font-size:0.78rem;color:#605a52;line-height:1.5;flex:1">
+                    {{ product.description | slice:0:80 }}…
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.75rem">
+                    <span style="color:#f0a500;font-weight:700;font-size:1.1rem">${{ product.price.toFixed(2) }}</span>
+                    <span style="font-size:0.75rem;color:#605a52">⭐ {{ product.rating }}</span>
+                  </div>
+
+                  <!-- Action Buttons -->
+                  <div style="display:flex;gap:0.5rem;margin-top:0.85rem">
+                    <button class="btn btn-warning btn-sm fw-bold"
+                      style="flex:1;font-size:0.78rem"
+                      (click)="addToCart(product._id)">
+                      🛒 Add to Cart
+                    </button>
+                    <button class="btn btn-outline-secondary btn-sm"
+                      style="flex:1;font-size:0.78rem"
+                      (click)="saveForLater(product._id)">
+                      🔖 Save
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          }
+        </div>
+      }
+    }
+
+    <!-- ── Cart Tab ── -->
+    @if (activeTab() === 'cart') {
+      @if (loadingCart()) {
+        <div style="text-align:center;padding:3rem;color:#605a52">Loading cart…</div>
+      } @else if (cartItems().length === 0) {
+        <div style="text-align:center;padding:3rem;color:#605a52">
+          <div style="font-size:3rem;margin-bottom:1rem;opacity:0.4">🛒</div>
+          <p>Your cart is empty. Add some products!</p>
+        </div>
+      } @else {
+        <div class="row g-4">
+          <div class="col-lg-8">
+            @for (item of cartItems(); track item._id) {
+              <div style="background:#1a1a20;border:1px solid #2a2a35;border-radius:12px;padding:1rem;display:flex;gap:1rem;align-items:center;margin-bottom:0.75rem">
+                <img [src]="item.productId.thumbnail" [alt]="item.productId.title"
+                  width="72" height="72"
+                  style="border-radius:8px;object-fit:cover;flex-shrink:0"
+                  onerror="this.src='https://via.placeholder.com/72'">
+                <div style="flex:1;min-width:0">
+                  <div style="font-size:0.72rem;color:#605a52">{{ item.productId.category }}</div>
+                  <div style="font-weight:600;color:#f0ede8">{{ item.productId.title }}</div>
+                  <div style="color:#f0a500;font-weight:700">${{ item.productId.price.toFixed(2) }}</div>
+                  <div style="font-size:0.8rem;color:#a09a90">Qty: {{ item.quantity }}</div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:0.5rem">
+                  <button class="btn btn-sm btn-outline-warning"
+                    (click)="openEditCart(item)">
+                    ✏ Edit
+                  </button>
+                  <button class="btn btn-sm btn-outline-danger"
+                    (click)="removeFromCart(item._id)">
+                    🗑 Delete
+                  </button>
+                </div>
+              </div>
+            }
+          </div>
+
+          <!-- Cart Summary -->
+          <div class="col-lg-4">
+            <div style="background:#1a1a20;border:1px solid #2a2a35;border-radius:12px;padding:1.5rem;position:sticky;top:85px">
+              <h5 style="color:#f0ede8;margin-bottom:1rem">Order Summary</h5>
+              <div style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid #2a2a35;color:#a09a90;font-size:0.88rem">
+                <span>Items ({{ cartItems().length }})</span>
+                <span>${{ cartTotal.toFixed(2) }}</span>
+              </div>
+
+              <div style="display:flex;justify-content:space-between;padding:0.75rem 0;color:#f0ede8;font-weight:700">
+                <span>Total</span>
+                <span style="color:#f0a500;font-size:1.2rem">${{ (cartTotal * 1.08).toFixed(2) }}</span>
+              </div>
+              <button class="btn btn-warning w-100 fw-bold mt-2">
+                Checkout →
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+    }
+
+    <!-- ── Saved Tab ── -->
+    @if (activeTab() === 'saved') {
+      @if (loadingSaved()) {
+        <div style="text-align:center;padding:3rem;color:#605a52">Loading saved items…</div>
+      } @else if (savedItems().length === 0) {
+        <div style="text-align:center;padding:3rem;color:#605a52">
+          <div style="font-size:3rem;margin-bottom:1rem;opacity:0.4">🔖</div>
+          <p>No saved items yet. Click "Save" on any product!</p>
+        </div>
+      } @else {
+        @for (item of savedItems(); track item._id) {
+          <div style="background:#1a1a20;border:1px solid #2a2a35;border-radius:12px;padding:1rem;display:flex;gap:1rem;align-items:center;margin-bottom:0.75rem">
+            <img [src]="item.productId.thumbnail" [alt]="item.productId.title"
+              width="72" height="72"
+              style="border-radius:8px;object-fit:cover;flex-shrink:0"
+              onerror="this.src='https://via.placeholder.com/72'">
+            <div style="flex:1">
+              <div style="font-size:0.72rem;color:#605a52">{{ item.productId.category }}</div>
+              <div style="font-weight:600;color:#f0ede8">{{ item.productId.title }}</div>
+              <div style="color:#f0a500;font-weight:700">${{ item.productId.price.toFixed(2) }}</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:0.5rem">
+              <button class="btn btn-sm btn-warning fw-bold"
+                (click)="addToCart(item.productId._id)">
+                🛒 Add to Cart
+              </button>
+              <button class="btn btn-sm btn-outline-danger"
+                (click)="removeSaved(item._id)">
+                ✕ Remove
+              </button>
+            </div>
+          </div>
+        }
+      }
+    }
+
+  </div>
+</div>
+
+<!-- Edit Cart Item Modal -->
+<div class="modal fade" id="editCartModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="background:#1a1a20;border:1px solid #2a2a35;color:#f0ede8">
+      <div class="modal-header" style="border-bottom:1px solid #2a2a35">
+        <h5 class="modal-title">Edit Quantity</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4">
+        @if (editingCartItem) {
+          <div style="font-weight:600;margin-bottom:1rem;color:#f0ede8">
+            {{ editingCartItem.productId.title }}
+          </div>
+          <label class="form-label" style="color:#605a52;font-size:0.8rem;text-transform:uppercase">Quantity</label>
+          <input type="number" class="form-control" [(ngModel)]="editQuantity"
+            min="1" max="99"
+            style="background:#141418;border-color:#2a2a35;color:#f0ede8" />
+        }
+      </div>
+      <div class="modal-footer" style="border-top:1px solid #2a2a35">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-warning fw-bold" (click)="saveCartEdit()">Save</button>
+      </div>
+    </div>
+  </div>
+</div>

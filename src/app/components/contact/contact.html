@@ -1,0 +1,90 @@
+<!-- Contact Us Page -->
+<div style="background:#0d0d0f;min-height:calc(100vh - 65px);padding:4rem 0">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="text-center mb-5">
+      <div style="display:inline-block;background:rgba(240,165,0,0.15);border:1px solid rgba(240,165,0,0.3);color:#f0a500;font-size:0.75rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;padding:0.4rem 1rem;border-radius:100px;margin-bottom:1rem">
+        Get In Touch
+      </div>
+      <h2 style="color:#f0ede8;font-size:2.5rem">Contact Us</h2>
+      <p style="color:#a09a90;max-width:480px;margin:1rem auto">
+        Have a question or need help with your order? We are here for you.
+      </p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+
+      <!-- Contact Info -->
+      <div class="col-lg-4">
+        <div style="background:#1a1a20;border:1px solid #2a2a35;border-radius:12px;padding:1.75rem;margin-bottom:1rem">
+          <div style="font-size:2rem;margin-bottom:0.5rem">📧</div>
+          <h6 style="color:#f0ede8">Email Us</h6>
+          <p style="font-size:0.85rem;color:#605a52;margin:0">support&#64;shopzone.com</p>
+        </div>
+        <div style="background:#1a1a20;border:1px solid #2a2a35;border-radius:12px;padding:1.75rem;margin-bottom:1rem">
+          <div style="font-size:2rem;margin-bottom:0.5rem">📞</div>
+          <h6 style="color:#f0ede8">Call Us</h6>
+          <p style="font-size:0.85rem;color:#605a52;margin:0">+91-1234567891 SHOPZONE</p>
+        </div>
+        <div style="background:#1a1a20;border:1px solid #2a2a35;border-radius:12px;padding:1.75rem">
+          <div style="font-size:2rem;margin-bottom:0.5rem">📍</div>
+          <h6 style="color:#f0ede8">Visit Us</h6>
+          <p style="font-size:0.85rem;color:#605a52;margin:0">
+            123 Gurgaon, New Delhi 122104
+          </p>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="col-lg-6">
+        <div style="background:#1a1a20;border:1px solid #2a2a35;border-radius:12px;padding:2rem">
+
+          <!-- Success Message -->
+          @if (submitted) {
+            <div class="alert alert-success">
+              ✅ Message sent! We will reply within 24 hours.
+            </div>
+          }
+
+          <h5 style="color:#f0ede8;margin-bottom:1.5rem">Send a Message</h5>
+
+          <div class="mb-3">
+            <label class="form-label" style="color:#605a52;font-size:0.8rem;text-transform:uppercase">Your Name</label>
+            <input type="text" class="form-control" placeholder="John Doe"
+              [(ngModel)]="name"
+              style="background:#141418;border-color:#2a2a35;color:#f0ede8" />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" style="color:#605a52;font-size:0.8rem;text-transform:uppercase">Email</label>
+            <input type="email" class="form-control" placeholder="john&#64;email.com"
+              [(ngModel)]="email"
+              style="background:#141418;border-color:#2a2a35;color:#f0ede8" />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" style="color:#605a52;font-size:0.8rem;text-transform:uppercase">Subject</label>
+            <input type="text" class="form-control" placeholder="Order inquiry…"
+              [(ngModel)]="subject"
+              style="background:#141418;border-color:#2a2a35;color:#f0ede8" />
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label" style="color:#605a52;font-size:0.8rem;text-transform:uppercase">Message</label>
+            <textarea class="form-control" rows="4"
+              placeholder="Tell us how we can help…"
+              [(ngModel)]="message"
+              style="background:#141418;border-color:#2a2a35;color:#f0ede8"></textarea>
+          </div>
+
+          <button class="btn btn-warning w-100 fw-bold py-2" (click)="send()">
+            Send Message →
+          </button>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

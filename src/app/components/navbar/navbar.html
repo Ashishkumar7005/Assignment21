@@ -1,0 +1,65 @@
+<nav class="navbar navbar-expand-lg" style="background:#0d0d0f;border-bottom:1px solid #2a2a35;padding:0.75rem 0;position:sticky;top:0;z-index:1000">
+  <div class="container">
+
+    <a class="navbar-brand fw-bold" routerLink="/" style="color:#f0a500;font-size:1.5rem;text-decoration:none">
+      Shop<span style="color:#f0ede8">Zone</span>
+    </a>
+
+    <button class="navbar-toggler border-0" type="button"
+      data-bs-toggle="collapse" data-bs-target="#navContent"
+      style="color:#a09a90">☰</button>
+
+    <div class="collapse navbar-collapse" id="navContent">
+
+      <ul class="navbar-nav me-auto gap-1">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/" routerLinkActive="active"
+            [routerLinkActiveOptions]="{exact:true}"
+            style="color:#a09a90;font-size:0.9rem">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/about"
+            routerLinkActive="active"
+            style="color:#a09a90;font-size:0.9rem">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/contact"
+            routerLinkActive="active"
+            style="color:#a09a90;font-size:0.9rem">Contact Us</a>
+        </li>
+
+        @if (isAdmin()) {
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/admin"
+              routerLinkActive="active"
+              style="color:#a09a90;font-size:0.9rem">⚙ Dashboard</a>
+          </li>
+        }
+
+        @if (isCustomer()) {
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/customer"
+              routerLinkActive="active"
+              style="color:#a09a90;font-size:0.9rem">🛍 Dashboard</a>
+          </li>
+        }
+      </ul>
+
+      <div class="d-flex align-items-center gap-3">
+        @if (auth.isLoggedIn()) {
+          <span style="font-size:0.85rem;color:#f0a500">
+            {{ auth.currentUser()?.name }} ({{ auth.currentUser()?.role }})
+          </span>
+          <button class="btn btn-outline-secondary btn-sm" (click)="logout()">
+            Logout
+          </button>
+        } @else {
+          <a routerLink="/auth" class="btn btn-warning btn-sm fw-bold">
+            Login / Signup
+          </a>
+        }
+      </div>
+
+    </div>
+  </div>
+</nav>
